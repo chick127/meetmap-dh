@@ -1,0 +1,94 @@
+/* 투표 목록: 실제 투표 카드 바깥의 중복 박스를 제거한 간결한 구조 */
+.actionSection,
+.bare {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+.actionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kicker {
+  color: #70564b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.sideTitle {
+  margin: 0;
+  color: #4a302a;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.itemCount {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #dbece5;
+  color: #3f8e79;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.voteList, .voteItem {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.voteList { display: flex; flex-direction: column; gap: 10px; }
+.voteItem { overflow-wrap: anywhere; }
+
+/* VoteMessage의 실제 투표 카드 하나만 남깁니다. */
+.voteItem > div:first-child {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  border: 1px solid #d7c4af;
+  border-radius: 8px;
+  background: #fffaf4;
+  box-shadow: none;
+}
+.voteItem button { max-width: 100%; box-sizing: border-box; }
+
+.actionEmpty {
+  margin: 0;
+  padding: 25px 8px;
+  border: 1px dashed #d7c4af;
+  border-radius: 8px;
+  color: #7e6c61;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+  .actionHeader { margin-bottom: 10px; }
+  .sideTitle { font-size: 16px; }
+}

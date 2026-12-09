@@ -1,0 +1,548 @@
+/* ===== 추천 역 카드 ===== */
+.stationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.stationCard {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.stationHead {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rank {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stationName {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.stationAddr {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.stats > div {
+  background: #f3f7f6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 2px;
+}
+
+.stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats strong {
+  font-size: 18px;
+}
+
+.memberTimes {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.memberTimes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mapBtn {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mapBtn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ===== 주변 장소 패널 ===== */
+.wrap {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.toggle {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1.5px solid var(--teal);
+  background: var(--white);
+  color: var(--teal);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle[aria-expanded='true'] {
+  background: var(--teal);
+  color: #fff;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tab {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.filter {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter[aria-pressed='true'] {
+  background: var(--mint);
+  border-color: var(--teal);
+  color: #0f5a4c;
+  font-weight: 700;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9822b;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 14px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--white);
+}
+
+.itemSelected {
+  border: 2px solid #d9822b;
+  padding: 11px;
+  background: #fff8f0;
+}
+
+.itemTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dist {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pick {
+  flex: 1 1 150px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--teal);
+  background: var(--white);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pick[aria-pressed='true'] {
+  background: var(--teal);
+  color: #fff;
+}
+
+.sub {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.sub[aria-pressed='true'] {
+  border-color: #d9822b;
+  color: #a65a0a;
+  font-weight: 700;
+}
+
+.more {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== 투표 후보 고정 상자 ===== */
+.tray {
+  position: sticky;
+  bottom: 12px;
+  z-index: 20;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.trayList {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.trayTitle {
+  width: 100%;
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.trayNote {
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.chipTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 10px;
+  background: var(--mint);
+  border-radius: 999px;
+  font-size: 13px;
+  max-width: 100%;
+}
+
+.chipTag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+.chipX {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.send {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--teal);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send:disabled {
+  background: #b9c5c3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .stationGrid {
+    grid-template-columns: 1fr;
+  }
+  .tray {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .send {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   MOYEORAK · recommendation details / nearby places / vote tray
+   Visual theme only; no change to controls or feature state.
+   ============================================================ */
+.stationCard {
+  background: #fffaf2;
+  color: #4a322c;
+}
+.rank {
+  border-radius: 6px;
+  background: #4a322c;
+  color: #fffaf2;
+}
+.stationName {
+  color: #4a322c;
+  font-weight: 900;
+}
+.stationAddr {
+  color: #725e55;
+}
+.stats > div {
+  background: #f3e9da;
+  border-radius: 6px;
+}
+.stats span {
+  color: #6c554d;
+}
+.stats strong {
+  color: #4a322c;
+}
+.mapBtn {
+  border: 1.5px solid #4a322c;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #4a322c;
+  font-weight: 800;
+}
+.mapBtn:hover {
+  background: #f3e9da;
+}
+.mapBtn[aria-pressed='true'] {
+  background: #4a322c;
+  border-color: #4a322c;
+  color: #fffaf2;
+}
+.wrap {
+  border-top: 1px dashed #cbb8a4;
+}
+.toggle {
+  border: 1.5px solid #4a322c;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #4a322c;
+  font-size: 13px;
+}
+.toggle[aria-expanded='true'] {
+  background: #4a322c;
+  color: #fffaf2;
+}
+.tab {
+  border-color: #d8c5b2;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #4a322c;
+  font-size: 13px;
+}
+.tab[aria-selected='true'] {
+  background: #4f907a;
+  color: #fff;
+  border-color: #4f907a;
+}
+.filter {
+  border-color: #d8c5b2;
+  background: #fffaf2;
+  color: #4a322c;
+  font-size: 12px;
+}
+.filter[aria-pressed='true'] {
+  background: #e3eee7;
+  border-color: #4f907a;
+  color: #386d5c;
+}
+.item {
+  border: 1px solid #dfcbb9;
+  background: #fffaf2;
+  border-radius: 7px;
+}
+.itemSelected {
+  border: 2px solid #4f907a;
+  background: #f0f6f0;
+  padding: 11px;
+}
+.name {
+  color: #4a322c;
+}
+.pick {
+  border: 1.5px solid #4f907a;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #356c5c;
+  font-size: 13px;
+}
+.pick[aria-pressed='true'] {
+  background: #4f907a;
+  border-color: #4f907a;
+  color: white;
+}
+.sub,
+.more {
+  border: 1px solid #d8c5b2;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #4a322c;
+  font-size: 12px;
+}
+.sub:hover,
+.more:hover {
+  background: #f3e9da;
+}
+.tray {
+  border: 2px solid #4a322c;
+  border-radius: 8px;
+  background: #fffaf2;
+  box-shadow: 0 10px 24px rgba(74, 50, 44, 0.16);
+}
+.trayTitle {
+  color: #4a322c;
+}
+.chipTag {
+  background: #f3e9da;
+  color: #4a322c;
+}
+.send {
+  border-radius: 6px;
+  background: #4a322c;
+  color: #fffaf2;
+}
+.send:hover:not(:disabled) {
+  background: #624139;
+}
+.send:disabled {
+  background: #c8bcb0;
+}

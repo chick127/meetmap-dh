@@ -1,0 +1,480 @@
+/* 메인 페이지 달력: 모든 그룹의 약속을 그룹 색으로 보여 준다 */
+.wrap {
+  display: grid;
+  gap: 14px;
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.month {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.monthLabel {
+  font-size: 18px;
+  font-weight: 800;
+  min-width: 112px;
+  text-align: center;
+}
+.nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink);
+}
+.nav:hover {
+  background: var(--mint);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.who:hover {
+  background: var(--mint);
+}
+.whoOff {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* 넓은 화면: 왼쪽 달력 + 오른쪽 약속 패널 / 좁은 화면: 위아래 */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+}
+/* 그룹 홈: 선택 전에는 상세 패널이 없으므로 달력이 전체 폭을 사용 */
+.body.selectionOnly {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 760px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.dow {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 2px 0;
+}
+.sun {
+  color: #c0533f;
+}
+.sat {
+  color: #3b6fc2;
+}
+
+.cell {
+  min-height: 68px;
+  min-width: 0;
+  padding: 5px 5px 6px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.cell:hover {
+  border-color: var(--teal);
+}
+.out {
+  background: transparent;
+  opacity: 0.5;
+}
+.today {
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+.selected {
+  border-color: var(--teal-dark);
+  background: var(--mint);
+}
+.num {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 칸 안의 약속 이름표: 그룹 색 막대 + 제목 한 줄 */
+.chip {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 5px;
+  border-left: 3px solid var(--c);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 16%, var(--white));
+}
+.more {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  padding: 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panelTitle {
+  font-size: 15px;
+  font-weight: 800;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.item:hover {
+  background: var(--mint);
+}
+.itemBar {
+  align-self: stretch;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--c);
+  flex: none;
+}
+.itemBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dots {
+  display: none;
+}
+
+/* 모바일: 달력을 작게. 칸은 정사각형에 가깝게 하고, 제목 대신 그룹 색 점으로 표시한다 */
+@media (max-width: 560px) {
+  .wrap {
+    gap: 10px;
+  }
+  .monthLabel {
+    min-width: 92px;
+    font-size: 16px;
+  }
+  .nav {
+    width: 30px;
+    height: 30px;
+  }
+  .grid {
+    gap: 3px;
+  }
+  .cell {
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .num {
+    font-size: 12px;
+  }
+  .chip,
+  .more {
+    display: none;
+  }
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+}
+
+/* Mobile: give event titles the full day-column width. */
+@media (max-width: 650px) {
+  :global(.card):has(> .wrap) {
+    padding: 12px 6px;
+    border-radius: 10px;
+  }
+  .wrap {
+    min-width: 0;
+    gap: 12px;
+  }
+  .head {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .month {
+    gap: 4px;
+  }
+  .monthLabel {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .nav {
+    width: 36px;
+    height: 40px;
+  }
+  .body {
+    gap: 16px;
+  }
+  .grid {
+    column-gap: 3px;
+    row-gap: 8px;
+  }
+  .cell {
+    /* 위 560px 규칙의 정사각형(aspect-ratio)이 남으면 칸 폭이 112px 로 늘어나 달력이 화면 밖으로 밀린다 */
+    aspect-ratio: auto;
+    min-height: 112px;
+    padding: 4px 0;
+    gap: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+  }
+  .num {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .today {
+    box-shadow: none;
+  }
+  .today .num {
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+  }
+  .selected {
+    background: var(--mint);
+    outline: 1px solid var(--teal);
+    outline-offset: -1px;
+  }
+  .cell:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: -2px;
+  }
+  .chip {
+    box-sizing: border-box;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-overflow: clip;
+    flex-shrink: 0;
+    padding: 2px;
+    border-left-width: 2px;
+    font-size: 11px;
+    line-height: 1.35;
+    max-height: 34px;
+    text-align: left;
+  }
+  .more {
+    padding-inline: 3px;
+    font-size: 10px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .itemBody strong {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1181px) and (min-height: 740px) {
+  .dashboard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    gap: 8px;
+  }
+
+  .dashboard .head,
+  .dashboard .legend {
+    flex: none;
+  }
+
+  .dashboard .body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .dashboard .grid {
+    display: grid;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: 28px repeat(var(--calendar-weeks), minmax(0, 1fr));
+    gap: 0;
+
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .dashboard .dow {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dashboard .cell {
+    min-height: 0;
+    min-width: 0;
+    aspect-ratio: auto;
+    padding: 6px;
+    gap: 3px;
+    overflow: hidden;
+
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+  }
+
+  .dashboard .selected {
+    background: var(--sky);
+  }
+
+  .dashboard .today {
+    box-shadow: inset 0 0 0 2px var(--brown);
+  }
+
+  .dashboard .num {
+    flex: none;
+    font-size: 13px;
+  }
+
+  .dashboard .chip {
+    flex-shrink: 0;
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .dashboard .panel {
+    display: none;
+  }
+
+  .dashboard[data-selected='true'] .panel {
+    display: flex;
+    flex-direction: column;
+
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 5;
+
+    max-height: 55%;
+    overflow-y: auto;
+    padding: 14px;
+    background: var(--paper);
+    border: 2px solid var(--brown);
+    border-radius: 6px;
+    box-shadow: 0 6px 22px rgb(0 0 0 / 18%);
+  }
+}
+
+/* 그룹 홈 달력(compactMobile): 모바일에서 칸 높이를 112px → 64px 로, 모든 칸을 같은 높이로 */
+@media (max-width: 650px) {
+  .compactMobile .grid {
+    row-gap: 2px;
+  }
+  .compactMobile .cell {
+    min-height: 64px;
+    padding: 2px 0;
+    gap: 2px;
+  }
+  .compactMobile .chip {
+    -webkit-line-clamp: 1;
+    max-height: 16px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}

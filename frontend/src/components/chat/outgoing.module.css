@@ -1,0 +1,43 @@
+/* 올리는 중인 사진은 대화 맨 아래에 이어 붙는다 (보낸 사진과 같은 모양) */
+.wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; margin: 0; padding-right: 2px; }
+.bubble { width: auto; max-width: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.grid { display: grid; gap: 4px; }
+.c1 { grid-template-columns: 1fr; }
+.c2 { grid-template-columns: repeat(2, 1fr); }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.cell { position: relative; padding: 0; border: 0; border-radius: 0; overflow: hidden; aspect-ratio: 1; background: var(--peach, #ddd); cursor: default; }
+.c1 .cell { aspect-ratio: 4 / 3; }
+.cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: rgba(0, 0, 0, 0.38); color: #fff; font-weight: 700; }
+.over b { font-size: 22px; line-height: 1; }
+.over small { font-size: 12px; }
+.fail { cursor: pointer; }
+.fail .over { background: rgba(192, 57, 43, 0.75); }
+.ok { position: absolute; right: 6px; bottom: 6px; width: 20px; height: 20px; border-radius: 50%; background: #1e8e5a; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.bar { height: 4px; margin-top: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.1); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--teal, #1b8f86); transition: width 0.15s ease; }
+.foot { margin-top: 6px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+.warn { color: #c0392b; font-weight: 700; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.stage { position: relative; }
+.loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: rgba(0, 0, 0, 0.42); color: #fff; }
+.loading strong { font-size: 18px; }
+.spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; animation: outspin 0.8s linear infinite; }
+@keyframes outspin { to { transform: rotate(360deg); } }
+.more { margin: 6px 0 0; font-size: 12px; text-align: right; opacity: 0.7; }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.mosaic { display: flex; flex-direction: column; gap: 3px; max-width: 100%; border-radius: 10px; overflow: hidden; }
+.mrow { display: flex; gap: 3px; }
+.mrow > * { flex: 1 1 0; min-width: 0; }
+
+/* 실패했을 때 안내 칸: 채팅 말풍선처럼 */
+.foot { padding: 8px 10px; border: 1px solid var(--brown, #46302b); border-radius: 10px; background: var(--paper, #fffaf2); }
+
+/* 모바일: 한 장을 올릴 때는 화면을 꽉 채우지 않게 조금 작게 */
+@media (max-width: 650px) {
+  .wrap .mosaic:has(.mrow:only-child > .cell:only-child) { width: 168px !important; }
+  .wrap .loading { gap: 4px; }
+  .wrap .spin { width: 22px; height: 22px; border-width: 2px; }
+  .wrap .loading strong { font-size: 14px; }
+}
