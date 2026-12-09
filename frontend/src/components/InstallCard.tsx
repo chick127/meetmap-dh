@@ -74,7 +74,6 @@ export default function InstallCard({ place }: { place: 'top' | 'bottom' }) {
   if (mode === 'desktop') {
     return (
       <aside className={css.qrCard} aria-label="폰에서 앱처럼 쓰기">
-        <span className={css.tag}>NEW</span>
         <div className={css.qrBox}>
           {url && <QRCodeSVG value={url} size={104} level="M" marginSize={0} fgColor="#46302b" bgColor="#ffffff" title="모여락 접속 QR" />}
         </div>
@@ -109,7 +108,6 @@ export default function InstallCard({ place }: { place: 'top' | 'bottom' }) {
   return (
     <>
       <aside className={css.card} aria-label="앱 설치">
-        <span className={css.tag}>NEW</span>
         <div className={css.row}>
           <span className={css.appIcon} aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

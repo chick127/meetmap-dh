@@ -35,18 +35,32 @@ export default function Home() {
 
   useEffect(() => {
     let active = true
+    const root = document.documentElement
+    const reveal = () => root.removeAttribute('data-hold')
+    // 서버가 느려도 안내 화면이 영영 안 뜨는 일이 없게 몇 초 뒤엔 보여줘요
+    const timer = window.setTimeout(reveal, 4000)
     api('/auth/me')
       .then(() => {
+        try {
+          localStorage.setItem('moyeorak-authed', '1')
+        } catch {}
         if (active) router.replace('/groups')
       })
-      .catch(() => {})
+      .catch(() => {
+        try {
+          localStorage.removeItem('moyeorak-authed')
+        } catch {}
+        if (active) reveal()
+      })
     return () => {
       active = false
+      window.clearTimeout(timer)
+      reveal()
     }
   }, [router])
 
   return (
-    <div className={css.page}>
+    <div className={css.page} data-landing>
       <header className={css.top}>
         <Link href="/" className={css.brand}>
           <i />
